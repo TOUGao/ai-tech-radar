@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #18181b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .btn-tag {
+    @apply px-3 py-1 text-xs font-medium rounded-md border transition-colors cursor-pointer select-none;
+  }
+  .btn-tag-active {
+    background-color: #16a34a;
+    border-color: #22c55e;
+    color: #fff;
+  }
+  .btn-tag-inactive {
+    @apply bg-zinc-800 border-zinc-700 text-zinc-400;
+  }
+  .btn-tag-inactive:hover {
+    border-color: #71717a;
+    color: #e4e4e7;
+  }
+
+  .card-hover {
+    @apply transition-colors cursor-pointer;
+  }
+  .card-hover:hover {
+    background-color: rgba(39, 39, 42, 0.6);
+  }
+
+  .link-underline {
+    color: #22c55e;
+    text-underline-offset: 2px;
+    transition: color 0.15s;
+  }
+  .link-underline:hover {
+    color: #4ade80;
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-tech-radar
+
+  # ── H2 开发数据库 ──────────────────────────────────
+  datasource:
+    url: jdbc:h2:file:./data/techradar;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+
+  # ── 静态资源 (开发时不缓存) ─────────────────────────
+  web:
+    resources:
+      cache:
+        period: 0
+
+# ── Meilisearch ──────────────────────────────────────
+meilisearch:
+  host: http://localhost:7700
+  api-key: masterKey
+  index-name: articles
+
+# ── 爬虫配置 ─────────────────────────────────────────
+crawler:
+  arxiv:
+    enabled: true
+    categories: cs.CL,cs.CV,cs.AI,cs.LG
+    max-results: 50
+  github:
+    enabled: true
+    language: python,javascript,typescript,rust
+    since: daily
+  huggingface:
+    enabled: true
+    max-models: 30
+  blogs:
+    enabled: true
+    urls:
+      openai: https://openai.com/blog/rss.xml
+      anthropic: https://www.anthropic.com/blog/rss.xml
+      google-ai: https://blog.research.google/feeds/posts/default
+      meta-ai: https://ai.meta.com/blog/feed/
+
+# ── 日志 ─────────────────────────────────────────────
+logging:
+  level:
+    com.techradar: DEBUG
+    org.springframework.scheduling: INFO
